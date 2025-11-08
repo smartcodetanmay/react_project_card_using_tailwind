@@ -1,4 +1,8 @@
 import { useState, useEffect } from "react";
+import { ToastContainer,toast } from "react-toastify";
+
+
+
 
 const urlData = [
   {
@@ -41,26 +45,39 @@ const urlData = [
 const App = () => {
   const [option, setOption] = useState("male");
   const [name, setName] = useState("");
-  const [imageUrl, setImageUrl] = useState("radamuser");
+  const [imageUrl, setImageUrl] = useState("");
 
   const selected = urlData.find(item => item.value === option);
+
   useEffect(() => {
     if (!selected) return;
 
-    if (selected.url.includes("Tanmay")) {
-   
-      setImageUrl(`${selected.url}${10}.jpg`);
+
+    if (selected.url.includes("randomuser")) {
+      const randomNum = Math.floor(Math.random() * 99);
+      setImageUrl(`${selected.url}${randomNum}.jpg`);
     } else {
-    
-      setImageUrl(`${selected.url}${name || "avtar"}`);
+
+      setImageUrl(`${selected.url}${name || "avatar"}`);
     }
-  }, [option, name]);  
+  }, [option, name]);
+
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(imageUrl);
+    toast.success("image url copied",{positioon:"top-right"})
+    
+  };
+
+  const handleChange = () => {
+    setName(prev => prev + " ");
+  };
+
   return (
-  <div className='h-screen bg-slate-900 flex items-center justify-center'>
+    <div className='h-screen bg-slate-900 flex items-center justify-center'>
       <div className='h-[500px] w-[500px] bg-amber-500/50 rounded-xl p-10 space-y-4'>
 
         <div className='flex flex-col items-center gap-2.5'>
-       
           <img 
             src={imageUrl}
             alt="" 
@@ -85,6 +102,7 @@ const App = () => {
               </option>
             ))}
           </select>
+
           <input 
             type="text" 
             placeholder="Enter Your Name" 
@@ -95,12 +113,27 @@ const App = () => {
         </div>
 
         <div className='flex gap-2'>
-          <button className='bg-cyan-500 p-3 rounded-xl flex-1 hover:scale-105 transition-transform'>Change</button>
-          <button className='bg-cyan-500 p-3 rounded-xl flex-1 hover:scale-105 transition-transform'>Download</button>
-          <button className='bg-cyan-500 p-3 rounded-xl flex-1 hover:scale-105 transition-transform'>Copy</button>
+          <button 
+            className='bg-cyan-500 p-3 rounded-xl flex-1 hover:scale-105 transition-transform'
+            onClick={handleChange}
+          >
+            Change
+          </button>
+
+          <button className='bg-cyan-500 p-3 rounded-xl flex-1 hover:scale-105 transition-transform'>
+            Download
+          </button>
+
+          <button 
+            className='bg-cyan-500 p-3 rounded-xl flex-1 hover:scale-105 transition-transform'
+            onClick={handleCopy}
+          >
+            Copy
+          </button>
         </div>
 
       </div>
+      <ToastContainer/>
     </div>
   );
 };
